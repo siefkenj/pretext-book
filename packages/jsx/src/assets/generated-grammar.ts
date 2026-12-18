@@ -33496,6 +33496,9 @@ export const jsonGrammar = {
             },
             "children": [
                 {
+                    "ref": "ElementAccessibility"
+                },
+                {
                     "ref": "ElementAsymptotePreamble"
                 },
                 {
@@ -33880,6 +33883,63 @@ export const jsonGrammar = {
             "attributes": {},
             "children": [],
             "textChildrenAllowed": true
+        },
+        "ElementAccessibility": {
+            "type": "element",
+            "name": "accessibility",
+            "attributes": {
+                "hazards": {
+                    "optional": true,
+                    "type": [
+                        "\"unknown\"",
+                        "\"none\"",
+                        "\"flashing\"",
+                        "\"motion-simulation\"",
+                        "\"sound\""
+                    ]
+                }
+            },
+            "children": [
+                {
+                    "ref": "ElementEpub"
+                },
+                {
+                    "ref": "ElementSummary"
+                }
+            ],
+            "textChildrenAllowed": false
+        },
+        "ElementSummary": {
+            "type": "element",
+            "name": "summary",
+            "attributes": {},
+            "children": [],
+            "textChildrenAllowed": true
+        },
+        "ElementEpub": {
+            "type": "element",
+            "name": "epub",
+            "attributes": {
+                "conformance": {
+                    "optional": false,
+                    "type": [
+                        "\"wcag-2.0-a\"",
+                        "\"wcag-2.0-aa\"",
+                        "\"wcag-2.1-a\"",
+                        "\"wcag-2.1-aa\"",
+                        "\"wcag-2.2-a\"",
+                        "\"wcag-2.2-aa\""
+                    ]
+                },
+                "certifier": {
+                    "optional": false,
+                    "type": [
+                        "string"
+                    ]
+                }
+            },
+            "children": [],
+            "textChildrenAllowed": false
         },
         "ElementPretextRoot": {
             "type": "element",
