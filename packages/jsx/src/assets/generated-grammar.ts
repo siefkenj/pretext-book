@@ -1291,7 +1291,20 @@ export const jsonGrammar = {
         "ElementToday": {
             "type": "element",
             "name": "today",
-            "attributes": {},
+            "attributes": {
+                "format": {
+                    "optional": true,
+                    "type": [
+                        "\"month-day-year\"",
+                        "\"month-day\"",
+                        "\"weekday-month-day-year\"",
+                        "\"weekday-month-day\"",
+                        "\"weekday\"",
+                        "\"yyyy-mm-dd\"",
+                        "\"yyyy/mm/dd\""
+                    ]
+                }
+            },
             "children": [],
             "textChildrenAllowed": false
         },
@@ -13148,6 +13161,15 @@ export const jsonGrammar = {
             "children": [
                 {
                     "ref": "ElementFigureInterior"
+                },
+                {
+                    "ref": "ElementImageCode"
+                },
+                {
+                    "ref": "ElementImagePG"
+                },
+                {
+                    "ref": "ElementImageRaster"
                 }
             ],
             "textChildrenAllowed": false
